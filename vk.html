@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cute Love Apology Page</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg-gradient: radial-gradient(circle at top left, #ffd6e8 0%, #ffe9f2 30%, #ffe0f7 60%, #ffc0cb 100%);
+      --primary: #ff4f8b;
+      --primary-dark: #e03c74;
+      --accent: #fff5fb;
+      --text-main: #4b1b2f;
+      --card-bg: rgba(255, 255, 255, 0.95);
+      --shadow-soft: 0 18px 40px rgba(255, 105, 180, 0.35);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --transition-fast: 0.25s ease-out;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      padding: 0;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Floating hearts in background */
+    .floating-heart {
+      position: fixed;
+      width: 18px;
+      height: 18px;
+      background: rgba(255, 105, 180, 0.5);
+      transform: rotate(45deg);
+      border-radius: 4px;
+      box-shadow: -10px 0 0 rgba(255, 105, 180, 0.5);
+      z-index: 0;
+      animation: floatHeart 16s linear infinite;
+      pointer-events: none;
+    }
+
+    .floating-heart::before,
+    .floating-heart::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: rgba(255, 105, 180, 0.5);
+      border-radius: 50%;
+    }
+
+    .floating-heart::before {
+      top: -9px;
+      left: 0;
+    }
+
+    .floating-heart::after {
+      left: -9px;
+      top: 0;
+    }
+
+    @keyframes floatHeart {
+      0% {
+        transform: translateY(100vh) translateX(0) rotate(45deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-10vh) translateX(-30px) rotate(45deg);
+        opacity: 0;
+      }
+    }
+
+    .heart-1 { left: 10%; animation-duration: 18s; animation-delay: 0s; }
+    .heart-2 { left: 25%; animation-duration: 22s; animation-delay: 3s; }
+    .heart-3 { left: 40%; animation-duration: 19s; animation-delay: 1s; }
+    .heart-4 { left: 60%; animation-duration: 23s; animation-delay: 5s; }
+    .heart-5 { left: 75%; animation-duration: 20s; animation-delay: 2s; }
+    .heart-6 { left: 90%; animation-duration: 24s; animation-delay: 4s; }
+
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 80px 18px 60px;
+    }
+
+    
+
+    /* SECTION: GREETING CARD */
+    #greeting {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 26px;
+      align-items: center;
+      margin-bottom: 60px;
+    }
+
+    @media (max-width: 800px) {
+      #greeting {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .greeting-text {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 26px 26px 24px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .greeting-text::before {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(255, 192, 203, 0.7), transparent);
+      top: -40px;
+      right: -40px;
+      opacity: 0.6;
+    }
+
+    .tagline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--primary-dark);
+      background: linear-gradient(to right, #ffe5f0, #ffd6ec);
+      margin-bottom: 10px;
+    }
+
+    .tagline-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--primary);
+      box-shadow: 0 0 0 6px rgba(255, 79, 139, 0.2);
+    }
+
+    .greeting-text h1 {
+      font-size: clamp(1.9rem, 3vw, 2.4rem);
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .greeting-text h1 span {
+      color: var(--primary);
+    }
+
+    .greeting-text p {
+      font-size: 0.98rem;
+      line-height: 1.6;
+      opacity: 0.9;
+      margin-bottom: 16px;
+    }
+
+    .cute-quote {
+      font-size: 0.9rem;
+      font-style: italic;
+      color: var(--primary-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff7fc;
+      padding: 8px 10px;
+      border-radius: 999px;
+    }
+
+    .cute-quote span {
+      font-size: 1.2rem;
+    }
+
+    .greeting-card-visual {
+      position: relative;
+      height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 320px;
+      height: 220px;
+      background: linear-gradient(145deg, #ffffff, #ffe6f1);
+      border-radius: 22px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      transform: rotate(-3deg);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      width: 180%;
+      height: 120%;
+      background-image: radial-gradient(circle at 10px 10px, rgba(255, 192, 203, 0.18) 3px, transparent 0),
+                        radial-gradient(circle at 60px 50px, rgba(255, 105, 180, 0.2) 3px, transparent 0),
+                        radial-gradient(circle at 30px 80px, rgba(255, 192, 203, 0.18) 3px, transparent 0);
+      background-size: 100px 100px;
+      opacity: 0.7;
+      top: -20%;
+      left: -20%;
+    }
+
+    .card-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .card-image {
+      width: 80px;
+      height: 80px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #ff9bbf, #ff4f8b);
+      margin: 0 auto 10px;
+      position: relative;
+      box-shadow: 0 16px 30px rgba(255, 105, 180, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-image::before,
+    .card-image::after {
+      content: "";
+      position: absolute;
+      width: 24px;
+      height: 36px;
+      border-radius: 999px 999px 0 0;
+      background: #fff;
+      opacity: 0.9;
+      top: 24px;
+    }
+
+    .card-image::before {
+      left: 20px;
+      transform: rotate(-40deg);
+      transform-origin: bottom right;
+    }
+
+    .card-image::after {
+      right: 20px;
+      transform: rotate(40deg);
+      transform-origin: bottom left;
+    }
+
+    .card-image span {
+      position: relative;
+      z-index: 2;
+      color: #ff4f8b;
+      font-size: 2rem;
+    }
+
+    .card-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+      font-size: 1.1rem;
+    }
+
+    .card-subtitle {
+      font-size: 0.85rem;
+      opacity: 0.85;
+    }
+
+    /* SECTION: AESTHETIC IMAGE CARDS */
+    #memories {
+      margin-bottom: 70px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .section-tag {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .section-header h2 {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .section-header p {
+      font-size: 0.95rem;
+      opacity: 0.85;
+      max-width: 380px;
+      margin: 0 auto;
+    }
+
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 18px;
+    }
+
+    .memory-card {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      height: 190px;
+      box-shadow: 0 18px 32px rgba(255, 105, 180, 0.4);
+      cursor: pointer;
+      transform: translateY(0) scale(1);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+      isolation: isolate;
+    }
+
+    .memory-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.9) saturate(1.3);
+      transition: filter var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .memory-card:nth-child(1)::before {
+      background-image: linear-gradient(135deg, rgba(255, 125, 192, 0.2), rgba(255, 227, 238, 0.2)), 
+        url("110217.jpg");
+    }
+    .memory-card:nth-child(2)::before {
+      background-image: linear-gradient(135deg, rgba(255, 184, 214, 0.3), rgba(255, 225, 246, 0.1)), 
+        url("110212.jpg");
+    }
+    .memory-card:nth-child(3)::before {
+      background-image: linear-gradient(135deg, rgba(255, 182, 193, 0.3), rgba(255, 240, 245, 0.1)), 
+        url("110215.jpg");
+    }
+    .memory-card:nth-child(4)::before {
+      background-image: linear-gradient(135deg, rgba(255, 204, 213, 0.3), rgba(255, 235, 240, 0.2)), 
+        url("110219.jpg");
+    }
+    .memory-card:nth-child(5)::before {
+      background-image: linear-gradient(135deg, rgba(255, 159, 188, 0.35), rgba(255, 240, 245, 0.1)), 
+        url("110220.jpg");
+    }
+
+    .memory-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent 55%);
+      opacity: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 14px 14px 11px;
+      color: #fff;
+      transition: opacity var(--transition-fast);
+    }
+
+    .memory-card-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .memory-card-text {
+      font-size: 0.8rem;
+      opacity: 0.9;
+    }
+
+    .memory-card:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 26px 42px rgba(255, 105, 180, 0.6);
+    }
+
+    .memory-card:hover::before {
+      filter: brightness(0.75) saturate(1.4);
+      transform: scale(1.07);
+    }
+
+    .memory-card:hover .memory-card-overlay {
+      opacity: 1;
+    }
+
+    /* SECTION: ENVELOPE */
+    #envelope-section {
+      margin-bottom: 30px;
+    }
+
+    .envelope-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .envelope-hint {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .envelope-hint span {
+      font-size: 1.2rem;
+    }
+
+    .envelope {
+      position: relative;
+      width: 260px;
+      height: 180px;
+      cursor: pointer;
+      perspective: 900px;
+    }
+
+    .envelope-body {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #ffffff, #ffe1ef);
+      border-radius: 0 0 var(--radius-md) var(--radius-md);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .envelope-paper {
+      position: absolute;
+      inset: 12px 16px;
+      background: #fff;
+      border-radius: 12px;
+      transform-origin: bottom center;
+      transform: translateY(40%) scale(0.9);
+      opacity: 0;
+      transition: transform 0.5s ease-out, opacity 0.4s ease-out;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .envelope-paper p {
+      font-size: 0.9rem;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 60%;
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transform-style: preserve-3d;
+      transition: transform 0.5s ease-out;
+    }
+
+    .envelope-flap-front {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #ffafc9, #ff7aa5);
+      clip-path: polygon(0 0, 50% 80%, 100% 0);
+      backface-visibility: hidden;
+      border-radius: 18px 18px 0 0;
+    }
+
+    .envelope-flap-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #ffe5f0, #ffd1e4);
+      clip-path: polygon(0 0, 50% 80%, 100% 0);
+      transform: rotateX(180deg);
+      backface-visibility: hidden;
+      border-radius: 18px 18px 0 0;
+    }
+
+    .seal-heart {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 34px;
+      height: 34px;
+      background: #ff4f8b;
+      transform-origin: center;
+      clip-path: path("M 17 30 C -10 12 7 -5 17 6 C 27 -5 44 12 17 30 Z");
+      box-shadow: 0 8px 16px rgba(255, 79, 139, 0.7);
+    }
+
+    .seal-heart::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      background: radial-gradient(circle at 30% 30%, #ffe1ef, #ff4f8b);
+      opacity: 0.9;
+      border-radius: 999px;
+      mix-blend-mode: screen;
+    }
+
+    /* Hearts popping out */
+    .pop-heart {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: #ff4f8b;
+      transform: rotate(45deg) scale(0);
+      transform-origin: center;
+      border-radius: 4px;
+      box-shadow: -10px 0 0 #ff4f8b;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .pop-heart::before,
+    .pop-heart::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ff4f8b;
+    }
+
+    .pop-heart::before {
+      top: -9px;
+      left: 0;
+    }
+
+    .pop-heart::after {
+      left: -9px;
+      top: 0;
+    }
+
+    .envelope.open .envelope-flap {
+      transform: rotateX(-160deg);
+    }
+
+    .envelope.open .envelope-paper {
+      transform: translateY(0%) scale(1.02);
+      opacity: 1;
+    }
+
+    .envelope.open .pop-heart {
+      animation: heartPop 0.9s ease-out forwards;
+    }
+
+    .pop-heart.h1 { top: 38%; left: 46%; animation-delay: 0s; }
+    .pop-heart.h2 { top: 32%; left: 55%; animation-delay: 0.07s; }
+    .pop-heart.h3 { top: 28%; left: 39%; animation-delay: 0.12s; }
+    .pop-heart.h4 { top: 24%; left: 50%; animation-delay: 0.18s; }
+    .pop-heart.h5 { top: 22%; left: 60%; animation-delay: 0.22s; }
+
+    @keyframes heartPop {
+      0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0);
+      }
+      30% {
+        opacity: 1;
+        transform: translateY(-8px) scale(1.05);
+      }
+      70% {
+        opacity: 1;
+        transform: translateY(-30px) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-55px) scale(0.9);
+      }
+    }
+
+    /* Full-page burst hearts and roses */
+    .flying-heart-burst {
+      position: fixed;
+      width: 18px;
+      height: 18px;
+      background: #ff4f8b;
+      transform: rotate(45deg);
+      border-radius: 4px;
+      box-shadow: -10px 0 0 #ff4f8b;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 5;
+      /* per-heart travel offsets controlled via CSS variables */
+      --dx: 0px;
+      --dy: -140px;
+      animation: burstHeart 2s ease-out forwards;
+    }
+
+    .flying-heart-burst::before,
+    .flying-heart-burst::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ff4f8b;
+    }
+
+    .flying-heart-burst::before {
+      top: -9px;
+      left: 0;
+    }
+
+    .flying-heart-burst::after {
+      left: -9px;
+      top: 0;
+    }
+
+    @keyframes burstHeart {
+      0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0.3) rotate(45deg);
+      }
+      20% {
+        opacity: 1;
+        transform: translate(calc(var(--dx) * 0.25), calc(var(--dy) * 0.25)) scale(1) rotate(45deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--dx), var(--dy)) scale(1.1) rotate(45deg);
+      }
+    }
+
+    .flying-rose-burst {
+      position: fixed;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 5;
+      --dx: 0px;
+      --dy: -140px;
+      animation: burstRose 2.1s ease-out forwards;
+    }
+
+    @keyframes burstRose {
+      0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0.2);
+      }
+      20% {
+        opacity: 1;
+        transform: translate(calc(var(--dx) * 0.25), calc(var(--dy) * 0.25)) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--dx), var(--dy)) scale(1.05);
+      }
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      opacity: 0.75;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Intro page before main apology */
+    .intro-page {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top left, #ffe4f3 0%, #ffd1e8 35%, #ffb6d5 70%, #ff9bc6 100%);
+      overflow: hidden;
+    }
+
+    .intro-inner {
+      max-width: 420px;
+      width: 90%;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 28px;
+      padding: 26px 22px 22px;
+      box-shadow: 0 22px 55px rgba(255, 80, 145, 0.6);
+      text-align: center;
+      position: relative;
+    }
+
+    .intro-inner::before {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(255, 192, 203, 0.7), transparent);
+      top: -60px;
+      right: -40px;
+      opacity: 0.7;
+    }
+
+    .intro-dog-emoji {
+      font-size: 3.1rem;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 10px;
+    }
+
+    .intro-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--primary-dark);
+      background: linear-gradient(to right, #ffe5f0, #ffd1e8);
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .intro-tag-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--primary);
+      box-shadow: 0 0 0 6px rgba(255, 79, 139, 0.22);
+    }
+
+    .intro-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      position: relative;
+      z-index: 1;
+      color: var(--text-main);
+    }
+
+    .intro-subtitle {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .intro-note {
+      font-size: 0.86rem;
+      opacity: 0.9;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .intro-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 22px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(135deg, #ff4f8b, #ff7aad);
+      box-shadow: 0 14px 28px rgba(255, 79, 139, 0.7);
+      transition: transform 0.2s ease-out, box-shadow 0.2s ease-out, filter 0.2s ease-out;
+      position: relative;
+      z-index: 1;
+    }
+
+    .intro-button span {
+      font-size: 1.1rem;
+    }
+
+    .intro-button:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 20px 34px rgba(255, 79, 139, 0.8);
+      filter: brightness(1.05);
+    }
+
+    .intro-button:active {
+      transform: translateY(0) scale(0.99);
+      box-shadow: 0 10px 18px rgba(255, 79, 139, 0.6);
+    }
+
+    .intro-page.hide {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.6s ease-out;
+    }
+
+    @media (max-width: 600px) {
+      main {
+        padding-inline: 14px;
+      }
+      .memory-grid {
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Intro page with cute dog -->
+  <div class="intro-page" id="intro-page">
+    <div class="intro-inner">
+      <div class="intro-dog-emoji">🐶💌</div>
+      <div class="intro-tag">
+        <span class="intro-tag-dot"></span>
+        <span>Hii Maauuu</span>
+      </div>
+      <div class="intro-title">I have Something for you</div>
+      <div class="intro-subtitle">
+        This is our virtual Fujji
+      </div>
+      <div class="intro-note">
+        He has a message for you
+      </div>
+      <button class="intro-button" id="open-love-page-btn">
+        <span>please open</span>
+        <span>🐾</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Background floating hearts -->
+  <div class="floating-heart heart-1"></div>
+  <div class="floating-heart heart-2"></div>
+  <div class="floating-heart heart-3"></div>
+  <div class="floating-heart heart-4"></div>
+  <div class="floating-heart heart-5"></div>
+  <div class="floating-heart heart-6"></div>
+
+  
+  <main id="love-main" style="opacity: 0; pointer-events: none; transition: opacity 0.6s ease-out;">
+    <!-- GREETING / SORRY CARD -->
+    <section id="greeting">
+      <div class="greeting-text">
+        <div class="tagline">
+          <span class="tagline-dot"></span>
+          <span>From my heart to yours</span>
+        </div>
+        <h1>
+          I’m <span>really sorry</span> <br />
+          & I hope this makes you smile.
+        </h1>
+        <p>
+          Im really sorry for making u sad. When u het naraz i feel very sad, i have already messed up alot but im making sure not to do that again.
+          I always think of you i need to see u know that what are you doing even if you are not doing any thing.
+          you are my first and the last tought of my day. i know that im lacking in every thing which need to be done but 
+          it really affects jb tumari simle chale jati mai confuse hojata hu ki ky hua. u gets lots of toughts please share with me
+          talk to me , i want to n will sit  beside u till you get over from it,
+          u feel like i dont want to talk to u when u call or msg but seriously i always waits for ur msg n call 
+          alot has been changed in my like they way i speak when ever i talk in middle use hard tone i changed it remebering your
+          i suddenly got interesst in dogs just because of to the way for feel for animal n i just adore you when we walk a from no where dogs came to u i just look at u baby 
+          i also want to spend time with you and we will,   
+          please dont get upset,I’ll keep trying to be better for you.
+        </p>
+        <p>
+          I want too tell u love u more but it wont fit in this 
+        </p>
+        <div class="cute-quote">
+          <span>♡</span>
+          <span>“I choose you. Over and over. Even on the bad days.”</span>
+        </div>
+      </div>
+
+      <div class="greeting-card-visual">
+        <div class="card">
+          <div class="card-content">
+            <div class="card-image">
+              <span>♡</span>
+            </div>
+            <div class="card-title">A Little Sorry Card</div>
+            <div class="card-subtitle">Made just for you, because you deserve soft apologies and loud love.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AESTHETIC IMAGE CARDS -->
+    <section id="memories">
+      <div class="section-header">
+        <div class="section-tag">Our cute Little love gallery</div>
+        <h2>The moments are in my gallery but more over in my heart</h2>
+        <p>Each picture has a story to tell</p>
+      </div>
+
+      <div class="memory-grid">
+        <div class="memory-card">
+          <div class="memory-card-overlay">
+            <div class="memory-card-title">Your Laugh</div>
+            <div class="memory-card-text">
+              The sound that makes everything feel lighter, some time i even dont like the joke but your laugh makes me smile.
+            </div>
+          </div>
+        </div>
+        <div class="memory-card">
+          <div class="memory-card-overlay">
+            <div class="memory-card-title">First rose</div>
+            <div class="memory-card-text">
+             I dont know how to react but it was very speacial for me........
+            </div>
+          </div>
+        </div>
+        <div class="memory-card">
+          <div class="memory-card-overlay">
+            <div class="memory-card-title">Soft Walks</div>
+            <div class="memory-card-text">
+              When we go random walks talks, silly masti my favorite version of us.........
+            </div>
+          </div>
+        </div>
+        <div class="memory-card">
+          <div class="memory-card-overlay">
+            <div class="memory-card-title">Your Masti</div>
+            <div class="memory-card-text">
+              Just look at the Chidish mature verion of you so cute........
+            </div>
+          </div>
+        </div>
+        <div class="memory-card">
+          <div class="memory-card-overlay">
+            <div class="memory-card-title">Bday</div>
+            <div class="memory-card-text">
+              I was very confused what to gift to you.........
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENVELOPE INTERACTION -->
+    <section id="envelope-section">
+      <div class="section-header">
+        <div class="section-tag">Click on this, please?</div>
+        <h2></h2>
+        <p>Just a little trouble which im givng you</p>
+      </div>
+
+      <div class="envelope-wrapper">
+        <div class="envelope-hint">
+          <span>⇡</span> with your gentle finger plzz click on this
+        </div>
+
+        <div class="envelope" id="envelope">
+          <div class="envelope-body">
+            <div class="envelope-paper">
+              <p>
+                I love you ♡. I will to listen better, talk, and never stop trying to always keep the smile on you. this is nothing but i just tried to plz call or msg me ♡
+              </p>
+            </div>
+          </div>
+
+          <div class="envelope-flap">
+            <div class="envelope-flap-front"></div>
+            <div class="envelope-flap-back"></div>
+            <div class="seal-heart"></div>
+          </div>
+
+          <!-- popping hearts -->
+          <div class="pop-heart h1"></div>
+          <div class="pop-heart h2"></div>
+          <div class="pop-heart h3"></div>
+          <div class="pop-heart h4"></div>
+          <div class="pop-heart h5"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Made with a slightly nervous heart and a lot of love.
+  </footer>
+
+  <script>
+    // Envelope click / hover interaction
+    (function () {
+      const envelope = document.getElementById("envelope");
+      const greetingCard = document.querySelector(".card");
+      const introPage = document.getElementById("intro-page");
+      const openLoveBtn = document.getElementById("open-love-page-btn");
+      const loveMain = document.getElementById("love-main");
+      let hasOpened = false;
+
+      function createBurstHearts(originRect) {
+        const totalBursts = 28;
+        for (let i = 0; i < totalBursts; i++) {
+          const heart = document.createElement("div");
+          heart.className = "flying-heart-burst";
+
+          if (originRect) {
+            // start from around the origin (card or envelope) center
+            const startX = originRect.left + originRect.width / 2;
+            const startY = originRect.top + originRect.height / 2;
+            heart.style.left = startX + "px";
+            heart.style.top = startY + "px";
+
+            // random travel distance so hearts spread all over the viewport
+            const maxOffsetX = window.innerWidth * 0.6;
+            const maxOffsetY = window.innerHeight * 0.7;
+            const dx = (Math.random() - 0.5) * 2 * maxOffsetX;
+            const dy = -Math.random() * maxOffsetY - 60; // mostly upwards
+            heart.style.setProperty("--dx", dx + "px");
+            heart.style.setProperty("--dy", dy + "px");
+          } else {
+            // fallback: random positions near bottom of viewport
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.bottom = Math.random() * 10 - 5 + "vh";
+          }
+
+          heart.style.animationDelay = (Math.random() * 0.7).toFixed(2) + "s";
+          document.body.appendChild(heart);
+
+          setTimeout(() => {
+            heart.remove();
+          }, 2200);
+        }
+      }
+
+      function triggerHeartsFromEnvelope() {
+        // restart small hearts near the envelope
+        const localHearts = envelope.querySelectorAll(".pop-heart");
+        localHearts.forEach((h) => {
+          h.style.animation = "none";
+          // force reflow
+          // eslint-disable-next-line no-unused-expressions
+          h.offsetHeight;
+          h.style.animation = "";
+        });
+
+        // keep envelope open after first click so text stays visible
+        if (!hasOpened) {
+          envelope.classList.add("open");
+          hasOpened = true;
+        }
+
+        // burst hearts starting from envelope region
+        const rect = envelope.getBoundingClientRect();
+        createBurstHearts(rect);
+      }
+
+      envelope.addEventListener("click", () => {
+        triggerHeartsFromEnvelope();
+      });
+
+      // Subtle hover tilt effect
+      envelope.addEventListener("mousemove", (e) => {
+        const rect = envelope.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const rotateX = ((y / rect.height) - 0.5) * -6;
+        const rotateY = ((x / rect.width) - 0.5) * 6;
+        envelope.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+      });
+
+      envelope.addEventListener("mouseleave", () => {
+        envelope.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg)";
+      });
+
+      // Hearts popping out from the greeting card when clicked
+      if (greetingCard) {
+        greetingCard.addEventListener("click", () => {
+          const rect = greetingCard.getBoundingClientRect();
+          createBurstHearts(rect);
+        });
+      }
+
+      // Open main love page from intro
+      if (openLoveBtn && introPage && loveMain) {
+        openLoveBtn.addEventListener("click", () => {
+          // fade out intro
+          introPage.classList.add("hide");
+          // reveal main page
+          loveMain.style.pointerEvents = "auto";
+          loveMain.style.opacity = "1";
+
+          // small burst from the dog card center
+          const introRect = openLoveBtn.getBoundingClientRect();
+          createBurstHearts(introRect);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
